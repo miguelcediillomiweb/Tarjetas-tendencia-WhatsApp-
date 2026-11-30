@@ -93,3 +93,48 @@
 .ticket-card .discover b{color:var(--gold)}
 @media(max-width:560px){.ticket-card{height:455px}.ticket-front .product-visual{height:235px;flex-basis:235px}.ticket-back{padding:20px 18px 16px}}
 @media(prefers-reduced-motion:reduce){.ticket-inner{transition:none}}
+
+/* Identidad editorial Peñafiel: lectura grande y reverso por presión */
+.ticket-card{height:500px}
+.ticket-face{border-radius:25px;border:1px solid #e8c47742;box-shadow:0 20px 55px #0006}
+.ticket-front{background:#f2ead9;color:#172334}
+.ticket-front .product-visual{height:285px;flex-basis:285px;background-color:#24364a}
+.ticket-front .product-visual:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#10172355);z-index:2;pointer-events:none}
+.ticket-front .product-number{font-size:1rem;letter-spacing:.16em;color:#fff;background:#111c2bcc;padding:8px 11px;border-radius:5px}
+.ticket-front .product-info{padding:19px 21px 20px;background:linear-gradient(135deg,#f5efdf,#e9dfc9)}
+.ticket-front .product-tag{font-size:.78rem;letter-spacing:.12em;color:#7d4b19}
+.ticket-front .product-info h2{font-family:Manrope,sans-serif;font-size:clamp(1.35rem,2vw,1.65rem);line-height:1.12;color:#15243a;margin:9px 0 8px}
+.ticket-front .product-info p{font-size:1.02rem;line-height:1.45;color:#38485a;margin:0 0 13px}
+.ticket-front .discover{display:flex;align-items:center;justify-content:center;gap:12px;background:#10243b;color:#fff;border:0;border-radius:12px;padding:14px 13px;font-size:.98rem;line-height:1.2;font-weight:900;letter-spacing:.01em;min-height:52px;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;box-shadow:0 5px 0 #bd8d43}
+.ticket-front .discover:active{transform:translateY(2px);box-shadow:0 3px 0 #bd8d43}
+.ticket-front .discover b{font-size:1.35rem;color:#f4c86f}
+.ticket-back{padding:25px 23px 22px;background:radial-gradient(ellipse at 100% 0%,#e8c47725,transparent 48%),linear-gradient(145deg,#213c50,#101b2a);color:#fff}
+.ticket-back .product-tag{font-size:.78rem;letter-spacing:.13em;color:#ffd27d}
+.ticket-back h2{font-size:clamp(1.45rem,2vw,1.8rem);line-height:1.12;margin:12px 0 10px}
+.ticket-slogan{font-size:1.08rem;line-height:1.4;color:#ffcf76}
+.ticket-description{font-size:1rem;line-height:1.5;color:#e1e8ee;margin-bottom:18px}
+.ticket-detail{padding:17px;border-radius:16px;border-color:#f0c87955;background:#ffffff0c}
+.ticket-detail .detail-heading{font-size:.83rem;letter-spacing:.12em;color:#ffd27d;margin-bottom:12px}
+.ticket-detail .detail-chip{font-size:.96rem;padding:9px 13px;border-radius:9px;background:#ffffff14;border-color:#ffffff32}
+.ticket-facts{gap:12px;margin:18px 0}
+.ticket-facts div{align-items:flex-start;padding:0 0 11px}
+.ticket-facts small{font-size:.78rem;letter-spacing:.09em;color:#c4d0db}
+.ticket-facts strong{font-size:1.02rem;line-height:1.35;color:#fff}
+.ticket-hold-hint{font-size:.88rem;font-weight:800;color:#ffcf76;letter-spacing:.04em;margin-top:auto;padding-top:15px;border-top:1px solid #ffffff26}
+.ticket-card.is-flipped .ticket-inner{transform:rotateY(180deg)}
+@media(max-width:560px){
+ .ticket-card{height:500px}
+ .ticket-front .product-visual{height:285px;flex-basis:285px}
+ .ticket-front .product-info{padding:17px 17px 19px}
+ .ticket-front .product-info h2{font-size:1.48rem}
+ .ticket-front .product-info p{font-size:1rem}
+ .ticket-front .discover{font-size:.94rem;min-height:54px}
+ .ticket-back{padding:22px 19px}
+ .ticket-back h2{font-size:1.55rem}
+ .ticket-slogan{font-size:1.06rem}
+ .ticket-description{font-size:1rem}
+ .ticket-detail .detail-chip{font-size:.94rem}
+ .ticket-facts small{font-size:.75rem}
+ .ticket-facts strong{font-size:.98rem}
+}
+@media(prefers-reduced-motion:reduce){.ticket-inner{transition:none}}

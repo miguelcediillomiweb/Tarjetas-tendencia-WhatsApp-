@@ -20,7 +20,29 @@
   setTimeout(show,6500);setInterval(show,31000);
  }
  const grid=document.querySelector('.products-grid');
- if(grid){grid.addEventListener('click',event=>{const button=event.target.closest('.flip-button');if(!button)return;const card=button.closest('.ticket-card');if(!card)return;const flipped=card.classList.toggle('is-flipped');card.querySelectorAll('.flip-button').forEach(b=>b.setAttribute('aria-expanded',String(flipped)));});}
+ if(grid){
+  const flip=(button,on)=>{
+   const card=button.closest('.ticket-card');if(!card)return;
+   card.classList.toggle('is-flipped',on);
+   button.setAttribute('aria-pressed',String(on));
+  };
+  grid.querySelectorAll('.ticket-front .flip-button').forEach(button=>{
+   button.setAttribute('aria-pressed','false');
+   button.addEventListener('pointerdown',event=>{
+    if(event.button!==undefined&&event.button!==0)return;
+    event.preventDefault();flip(button,true);
+    if(button.setPointerCapture&&event.pointerId!==undefined)button.setPointerCapture(event.pointerId);
+   });
+   const release=()=>flip(button,false);
+   button.addEventListener('pointerup',release);
+   button.addEventListener('pointercancel',release);
+   button.addEventListener('lostpointercapture',release);
+   button.addEventListener('blur',release);
+   button.addEventListener('keydown',event=>{if(event.code==='Space'||event.code==='Enter'){event.preventDefault();flip(button,true);}});
+   button.addEventListener('keyup',event=>{if(event.code==='Space'||event.code==='Enter'){event.preventDefault();flip(button,false);}});
+  });
+  window.addEventListener('blur',()=>grid.querySelectorAll('.ticket-front .flip-button').forEach(button=>flip(button,false)));
+ }
  const exit=$('exitButton'), overlay=$('tvShutdown');
  if(exit&&overlay) exit.addEventListener('click',()=>{overlay.classList.add('active');document.body.style.overflow='hidden';setTimeout(()=>{document.body.innerHTML='';document.body.style.background='#000';},3600);});
 })();

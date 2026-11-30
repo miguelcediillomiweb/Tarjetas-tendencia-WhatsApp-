@@ -32,3 +32,30 @@
 .detail-chip{display:inline-flex;padding:8px 12px;border:1px solid #ffffff20;border-radius:999px;background:#ffffff0b;color:#f4f6fb;font-size:.82rem;font-weight:700}
 .detail-note{font-size:.86rem!important;line-height:1.55!important;color:var(--muted)!important;margin:13px 0 0!important}
 .availability-note{font-size:.75rem!important;line-height:1.5!important;color:#8995a8!important;margin:0 0 17px!important}
+
+/* Ajustes solicitados: banner panorámico, robot integrado al contacto y logos inferiores */
+.topbar{max-width:none;width:100%;padding-left:0;padding-right:0}
+.greeting-wrap{width:100%;gap:12px}
+.welcome-banner{width:100vw;max-width:none;max-height:clamp(190px,27vw,330px);height:auto;object-fit:cover;object-position:center;margin:4px 0 0;border-radius:0;filter:drop-shadow(0 12px 24px #0006)}
+.clock-line{margin-top:2px}
+.contact-teaser{position:relative;min-height:148px;padding-right:205px;overflow:visible}
+.teaser-copy{min-width:0}
+.robot-assistant.robot-in-teaser{position:absolute;right:12px;bottom:0;display:flex;align-items:flex-end;gap:5px;opacity:1;transform:none;pointer-events:none}
+.robot-in-teaser img{width:112px;height:138px;object-fit:contain;filter:drop-shadow(0 8px 12px #0008);animation:robot-float 3s ease-in-out infinite}
+.robot-in-teaser .robot-bubble{max-width:170px;margin:0 0 58px;padding:10px 12px;font-size:.78rem}
+.footer-logo{position:fixed!important;bottom:12px!important;z-index:30!important;width:clamp(64px,9vw,112px)!important;max-height:88px!important;object-fit:contain;pointer-events:none}
+.footer-volcan{left:12px!important}
+.footer-ruta{right:12px!important}
+@media(max-width:560px){
+ .topbar{padding:16px 0 14px}
+ .welcome-banner{width:100vw;max-height:210px;height:42vw;object-fit:cover;object-position:center;border-radius:0}
+ .greeting-wrap{gap:9px}
+ .contact-teaser{min-height:125px;padding:16px 132px 16px 15px;gap:10px}
+ .robot-assistant.robot-in-teaser{right:2px;bottom:0;gap:0}
+ .robot-in-teaser img{width:78px;height:102px}
+ .robot-in-teaser .robot-bubble{max-width:112px;margin-bottom:43px;padding:8px;font-size:.68rem;line-height:1.25}
+ .contact-teaser h2{font-size:.95rem}
+ .contact-teaser p{font-size:.76rem;line-height:1.4}
+ .footer-logo{width:62px!important;max-height:66px!important;bottom:8px!important}
+ .footer-volcan{left:7px!important}.footer-ruta{right:7px!important}
+}

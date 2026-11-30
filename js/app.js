@@ -21,27 +21,17 @@
  }
  const grid=document.querySelector('.products-grid');
  if(grid){
-  const flip=(button,on)=>{
-   const card=button.closest('.ticket-card');if(!card)return;
-   card.classList.toggle('is-flipped',on);
-   button.setAttribute('aria-pressed',String(on));
-  };
-  grid.querySelectorAll('.ticket-front .flip-button').forEach(button=>{
-   button.setAttribute('aria-pressed','false');
-   button.addEventListener('pointerdown',event=>{
-    if(event.button!==undefined&&event.button!==0)return;
-    event.preventDefault();flip(button,true);
-    if(button.setPointerCapture&&event.pointerId!==undefined)button.setPointerCapture(event.pointerId);
-   });
-   const release=()=>flip(button,false);
-   button.addEventListener('pointerup',release);
-   button.addEventListener('pointercancel',release);
-   button.addEventListener('lostpointercapture',release);
-   button.addEventListener('blur',release);
-   button.addEventListener('keydown',event=>{if(event.code==='Space'||event.code==='Enter'){event.preventDefault();flip(button,true);}});
-   button.addEventListener('keyup',event=>{if(event.code==='Space'||event.code==='Enter'){event.preventDefault();flip(button,false);}});
+  grid.querySelectorAll('.ticket-card').forEach(card=>{
+   const frontButton=card.querySelector('.ticket-front .flip-button');
+   const backButton=card.querySelector('.ticket-back .flip-back-button');
+   const setFlipped=flipped=>{
+    card.classList.toggle('is-flipped',flipped);
+    if(frontButton) frontButton.setAttribute('aria-expanded',String(flipped));
+    if(backButton) backButton.setAttribute('aria-expanded',String(!flipped));
+   };
+   if(frontButton) frontButton.addEventListener('click',()=>setFlipped(true));
+   if(backButton) backButton.addEventListener('click',()=>setFlipped(false));
   });
-  window.addEventListener('blur',()=>grid.querySelectorAll('.ticket-front .flip-button').forEach(button=>flip(button,false)));
  }
  const exit=$('exitButton'), overlay=$('tvShutdown');
  if(exit&&overlay) exit.addEventListener('click',()=>{overlay.classList.add('active');document.body.style.overflow='hidden';setTimeout(()=>{document.body.innerHTML='';document.body.style.background='#000';},3600);});

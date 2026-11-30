@@ -20,3 +20,15 @@
 .footer-ruta{right:12px;justify-self:auto}
 .site-footer{padding-bottom:100px}
 @media(max-width:560px){.footer-logo{width:54px;max-height:58px;bottom:8px}.footer-volcan{left:7px}.footer-ruta{right:7px}.site-footer{padding-bottom:78px}}
+
+
+/* Fichas comerciales individuales */
+.product-detail{margin-top:8px}
+.product-slogan{font-family:Manrope,sans-serif!important;font-size:1.08rem!important;font-weight:800;color:var(--gold)!important;line-height:1.4!important;margin:0 0 9px!important}
+.product-description{font-size:.94rem!important;line-height:1.65!important;color:#e1e6ef!important;margin:0 0 18px!important}
+.detail-panel{padding:17px;border:1px solid #e8c47730;border-radius:16px;background:linear-gradient(135deg,#e8c4770d,#ffffff06);margin:0 0 14px}
+.detail-heading{display:block;color:var(--gold);font-size:.67rem;font-weight:800;letter-spacing:.15em;margin-bottom:12px}
+.detail-chips{display:flex;flex-wrap:wrap;gap:8px}
+.detail-chip{display:inline-flex;padding:8px 12px;border:1px solid #ffffff20;border-radius:999px;background:#ffffff0b;color:#f4f6fb;font-size:.82rem;font-weight:700}
+.detail-note{font-size:.86rem!important;line-height:1.55!important;color:var(--muted)!important;margin:13px 0 0!important}
+.availability-note{font-size:.75rem!important;line-height:1.5!important;color:#8995a8!important;margin:0 0 17px!important}

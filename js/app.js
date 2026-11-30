@@ -19,6 +19,8 @@
   const show=()=>{let n=Math.floor(Math.random()*messages.length);if(n===last)n=(n+1)%messages.length;last=n;bubble.textContent=messages[n];robot.classList.add('visible');setTimeout(()=>robot.classList.remove('visible'),11000);};
   setTimeout(show,6500);setInterval(show,31000);
  }
+ const grid=document.querySelector('.products-grid');
+ if(grid){grid.addEventListener('click',event=>{const button=event.target.closest('.flip-button');if(!button)return;const card=button.closest('.ticket-card');if(!card)return;const flipped=card.classList.toggle('is-flipped');card.querySelectorAll('.flip-button').forEach(b=>b.setAttribute('aria-expanded',String(flipped)));});}
  const exit=$('exitButton'), overlay=$('tvShutdown');
  if(exit&&overlay) exit.addEventListener('click',()=>{overlay.classList.add('active');document.body.style.overflow='hidden';setTimeout(()=>{document.body.innerHTML='';document.body.style.background='#000';},3600);});
 })();
